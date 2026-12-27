@@ -1,0 +1,523 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Part I</title>
+    <link rel="icon" type="image/x-icon" href="../../favicon.ico">
+    <style>
+        * {
+          box-sizing: border-box;
+        }
+
+        .row {
+          display: flex;
+        }
+
+        #base {
+          background-color:rgb(26,0,27);
+          background-image: url(../../backgroundwhite.png), url(../../backgroundblue.png), url(../../backgroundred.png), url(../../backgroundyellow.png);
+          background-repeat: repeat, repeat, repeat, repeat;
+          background-position: left top, left bottom, right top, right bottom;
+        }
+                
+        .sidebar {
+          float: left;
+          width: 190px;
+          min-height: 98vh;
+          padding: 10px;
+        }
+
+        .subpuppetcollapse {
+          background-color: rgba(0,0,0,0);
+          border: rgba(0,0,0,0);
+          font-family:verdana;
+          color:rgba(225,245,255,1);
+          text-align:center;
+          width:12px;
+          padding:0px;
+          font-size:14px;
+        }
+
+        .spacer {
+          float: left;
+          min-width: 5px;
+          min-height: 98vh;
+          width: 10px;
+        }
+
+        .column {
+          float: left;
+          width: calc(100% - 200px);
+          min-width: 600px;
+          min-height: 98vh;
+          padding: 10px;
+        }
+
+        .page {
+          position: relative;
+          left: calc(25.5% - 18px);
+          width: 55%;
+          min-width: 303px;
+          max-width: 850px;
+          padding-left: 18px;
+          padding-right: 18px;
+          border-left: 2px solid rgba(214,145,210,0.6);
+          border-right: 2px solid rgba(214,145,210,0.6)
+        }
+        
+        .gallery {
+          float: left;
+          width: 540px;
+          min-width: 540px;
+          min-height: 98vh;
+          padding: 10px;
+        }
+
+        .page p {
+          text-indent: 16px;
+          line-height: 1.3;
+          margin-top: 0.25em;
+          margin-bottom: 0.25em;
+        }
+        
+        /* Clear floats after the columns */
+        .row:after {
+          content: "";
+          display: table;
+          clear: both;
+        }
+
+        li {
+          margin-bottom: 6px;
+        }
+
+        /* unvisited link */
+        a:link {
+          color: rgb(160,180,255);
+        }
+
+        /* visited link */
+        a:visited {
+          color: rgb(0,255,255);
+        }
+
+        /* mouse over link */
+        a:hover {
+          color: rgb(255,180,190);
+        }
+
+        /* selected link */
+        a:active {
+          color: rgb(245,140,145);
+        }
+        </style>
+</head>
+<body id="base">
+    <div style="font-family:verdana; color:rgba(225,245,255,1)" class="row">
+      <div class="sidebar" style="background-image:linear-gradient(rgba(214,145,210,0.4),rgba(214,145,210,0.1));border: 3px solid rgba(214,145,210,0.6);border-radius:10px;">
+        <div><h3>Navigation</h3></div>
+        <div><a href="https://aviangeneticist.github.io/hyacinthdirectory/">Hyacinth</a></div>
+        <div style="padding-left:8px"><a href="https://aviangeneticist.github.io/hyacinthdirectory/history.html">History</a></div>
+        <div style="padding-left:8px;padding-top:6px"><a href="https://aviangeneticist.github.io/hyacinthdirectory/archmothers">Archmothers</a></div>
+        <hr style="height:2px;border-width:0;color:rgba(214,145,210,0.6);background-color:rgba(214,145,210,0.6)">
+        <div style="padding-left:8px"><a href="https://aviangeneticist.github.io/hyacinthdirectory/puppets/">Puppets</a></div>
+        <div style="padding-left:16px;padding-top:6px"><a href="https://aviangeneticist.github.io/hyacinthdirectory/puppets/lifecycle.html">Life Cycle</a></div>
+        <div style="padding-left:16px;padding-top:6px"><a href="https://aviangeneticist.github.io/hyacinthdirectory/puppets/heightchart.html">Height Chart</a></div>
+        <hr style="width:80%;height:1px;border-width:0;color:rgba(214,145,210,0.6);background-color:rgba(214,145,210,0.6)">
+        <div style="padding-left:16px;"><a href="https://aviangeneticist.github.io/hyacinthdirectory/puppets/manipulators">Manipulators</a></div>
+        <div style="padding-left:16px;padding-top:6px;"><a href="https://aviangeneticist.github.io/hyacinthdirectory/puppets/tricksters">Tricksters</a></div>
+        <div id="deltaparent" style="padding-left:16px;padding-top:6px;"><a href="https://aviangeneticist.github.io/hyacinthdirectory/puppets/deltas">Deltas</a> <button class="subpuppetcollapse" style="float:right"><b>+</b></button></div>
+        <div style="padding:0px;display:none">
+          <div style="padding-left:24px"><a href="https://aviangeneticist.github.io/hyacinthdirectory/puppets/deltas/phalanxes">Phalanxes</a></div>
+        </div>
+        <div style="padding-left:16px;padding-top:6px;"><a href="https://aviangeneticist.github.io/hyacinthdirectory/puppets/myrmecophs">Myrmecophs</a></div>
+        <hr style="width:80%;height:1px;border-width:0;color:rgba(214,145,210,0.6);background-color:rgba(214,145,210,0.6)">
+        <div id="reconcilantparent" style="padding-left:16px"><a href="https://aviangeneticist.github.io/hyacinthdirectory/puppets/reconcilants">Reconcilants</a> <button class="subpuppetcollapse" style="float:right"><b>+</b></button></div>
+        <div style="padding:0px;display:none">
+          <div style="padding-left:24px"><a href="https://aviangeneticist.github.io/hyacinthdirectory/puppets/reconcilants/imps">Imps</a></div>
+          <div style="padding-left:24px"><a href="https://aviangeneticist.github.io/hyacinthdirectory/puppets/reconcilants/arrays">Arrays</a></div>
+          <div style="padding-left:24px;"><a href="https://aviangeneticist.github.io/hyacinthdirectory/puppets/reconcilants/pustules">Pustules</a></div>
+          <div style="padding-left:24px;"><a href="https://aviangeneticist.github.io/hyacinthdirectory/puppets/reconcilants/barycenters">Barycenters</a></div>
+          <div style="padding-left:32px;"><a href="https://aviangeneticist.github.io/hyacinthdirectory/puppets/reconcilants/barycenters/satellites">Satellites</a></div>
+        </div>
+        <div id="howitzerparent" style="padding-left:16px;padding-top:6px;"><a href="https://aviangeneticist.github.io/hyacinthdirectory/puppets/howitzers">Howitzers</a> <button class="subpuppetcollapse" style="float:right"><b>+</b></button></div>
+        <div style="padding:0px;display:none">
+          <div style="padding-left:24px;"><a href="https://aviangeneticist.github.io/hyacinthdirectory/puppets/howitzers/heralds">Heralds</a></div>
+        </div>
+        <div style="padding-left:16px;padding-top:6px;"><a href="https://aviangeneticist.github.io/hyacinthdirectory/puppets/mesosae">Mesosae</a></div>
+        <hr style="width:80%;height:1px;border-width:0;color:rgba(214,145,210,0.6);background-color:rgba(214,145,210,0.6)">
+        <div style="padding-left:16px;"><a href="https://aviangeneticist.github.io/hyacinthdirectory/puppets/praetors">Praetors</a></div>
+        <div id="totemparent" style="padding-left:16px;padding-top:6px;"><a href="https://aviangeneticist.github.io/hyacinthdirectory/puppets/totems">Totems</a> <button class="subpuppetcollapse" style="float:right"><b>+</b></button></div>
+        <div style="padding:0px;display:none">
+          <div style="padding-left:24px"><a href="https://aviangeneticist.github.io/hyacinthdirectory/puppets/totems/wisps">Wisps</a></div>
+          <div style="padding-left:24px"><a href="https://aviangeneticist.github.io/hyacinthdirectory/puppets/totems/envoys">Envoys</a></div>
+          <div style="padding-left:24px"><a href="https://aviangeneticist.github.io/hyacinthdirectory/puppets/totems/delegates">Delegates</a></div>
+          <div style="padding-left:24px"><a href="https://aviangeneticist.github.io/hyacinthdirectory/puppets/totems/consuls">Consuls</a></div>
+          <div style="padding-left:32px;padding-bottom:3px;"><a href="https://aviangeneticist.github.io/hyacinthdirectory/puppets/totems/consuls/agents">Agents</a></div>
+          <div style="padding-left:24px;"><a href="https://aviangeneticist.github.io/hyacinthdirectory/puppets/totems/brokers">Brokers</a></div>
+        </div>
+        <div id="anchorageparent" style="padding-left:16px;padding-top:6px;"><a href="https://aviangeneticist.github.io/hyacinthdirectory/puppets/anchorages">Anchorages</a> <button class="subpuppetcollapse" style="float:right"><b>+</b></button></div>
+        <div style="padding:0px;display:none">
+          <div style="padding-left:24px"><a href="https://aviangeneticist.github.io/hyacinthdirectory/puppets/anchorages/serfs">Serfs</a></div>
+          <div style="padding-left:24px"><a href="https://aviangeneticist.github.io/hyacinthdirectory/puppets/anchorages/colonies">Colonies</a></div>
+          <div style="padding-left:24px"><a href="https://aviangeneticist.github.io/hyacinthdirectory/puppets/anchorages/sovereignties">Sovereignties</a></div>
+          <div style="padding-left:24px"><a href="https://aviangeneticist.github.io/hyacinthdirectory/puppets/anchorages/federations">Federations</a></div>
+          <div style="padding-left:32px"><a href="https://aviangeneticist.github.io/hyacinthdirectory/puppets/anchorages/federations/provinces">Provinces</a></div>
+        </div>
+        <hr style="width:80%;height:1px;border-width:0;color:rgba(214,145,210,0.6);background-color:rgba(214,145,210,0.6)">
+        <div style="padding-left:16px;"><a href="https://aviangeneticist.github.io/hyacinthdirectory/puppets/perditioners">Perditioners</a></div>
+        <div id="cambrianparent" style="padding-left:16px;padding-top:6px;"><a href="https://aviangeneticist.github.io/hyacinthdirectory/puppets/cambrians">Cambrians</a> <button class="subpuppetcollapse" style="float:right"><b>+</b></button></div>
+        <div style="padding:0px;display:none">
+          <div style="padding-left:24px"><a href="https://aviangeneticist.github.io/hyacinthdirectory/puppets/cambrians/cornucopiae">Cornucopiae</a></div>
+          <div style="padding-left:32px"><a href="https://aviangeneticist.github.io/hyacinthdirectory/puppets/cambrians/cornucopiae/fronds">Fronds</a></div>
+          <div style="padding-left:32px;padding-bottom:3px;"><a href="https://aviangeneticist.github.io/hyacinthdirectory/puppets/cambrians/cornucopiae/coddlers">Coddlers</a></div>
+          <div style="padding-left:24px"><a href="https://aviangeneticist.github.io/hyacinthdirectory/puppets/cambrians/auroras">Auroras</a></div>
+          <div style="padding-left:24px"><a href="https://aviangeneticist.github.io/hyacinthdirectory/puppets/cambrians/seraphs">Seraphs</a></div>
+        </div>
+        <div style="padding-left:16px;padding-top:6px;"><a href="https://aviangeneticist.github.io/hyacinthdirectory/puppets/leviathans">Leviathans</a></div>
+        <hr style="height:2px;border-width:0;color:rgba(214,145,210,0.6);background-color:rgba(214,145,210,0.6)">
+        <div style="padding-left:8px"><a href="https://aviangeneticist.github.io/hyacinthdirectory/archons">Archons</a></div>
+        <hr style="width:80%;height:1px;border-width:0;color:rgba(214,145,210,0.6);background-color:rgba(214,145,210,0.6)">
+        <div style="padding-left:16px;"><a href="https://aviangeneticist.github.io/hyacinthdirectory/archons/gangrenous">Gangrenous</a></div>
+        <div style="padding-left:16px;padding-top:6px;"><a href="https://aviangeneticist.github.io/hyacinthdirectory/archons/solar">Solar</a></div>
+        <div style="padding-left:16px;padding-top:6px;"><a href="https://aviangeneticist.github.io/hyacinthdirectory/archons/mechanized">Mechanized</a></div>
+        <div style="padding-left:16px;padding-top:6px;"><a href="https://aviangeneticist.github.io/hyacinthdirectory/archons/warped">Warped</a></div>
+        <div style="padding-left:16px;padding-top:6px;"><a href="https://aviangeneticist.github.io/hyacinthdirectory/archons/false">False</a></div>
+        <hr style="height:2px;border-width:0;color:rgba(214,145,210,0.6);background-color:rgba(214,145,210,0.6)">
+        <div style="padding-left:8px"><a href="https://aviangeneticist.github.io/hyacinthdirectory/ouroborae">Ouroborae</a></div>
+        <hr style="width:80%;height:1px;border-width:0;color:rgba(214,145,210,0.6);background-color:rgba(214,145,210,0.6)">
+        <div style="padding-left:16px;"><a href="https://aviangeneticist.github.io/hyacinthdirectory/ouroborae/plurites">Plurites</a></div>
+        <div style="padding-left:16px;padding-top:6px;"><a href="https://aviangeneticist.github.io/hyacinthdirectory/ouroborae/billiali">Billiali</a></div>
+        <hr style="width:80%;height:1px;border-width:0;color:rgba(214,145,210,0.6);background-color:rgba(214,145,210,0.6)">
+        <div style="padding-left:16px;"><a href="https://aviangeneticist.github.io/hyacinthdirectory/ouroborae/tremorids">Tremorids</a></div>
+        <div style="padding-left:16px;padding-top:6px;"><a href="https://aviangeneticist.github.io/hyacinthdirectory/ouroborae/bifurn">Bifurn</a></div>
+        <hr style="width:80%;height:1px;border-width:0;color:rgba(214,145,210,0.6);background-color:rgba(214,145,210,0.6)">
+        <div style="padding-left:16px;"><a href="https://aviangeneticist.github.io/hyacinthdirectory/ouroborae/striates">Striates</a></div>
+        <div id="nurserianparent" style="padding-left:16px;padding-top:6px;"><a href="https://aviangeneticist.github.io/hyacinthdirectory/ouroborae/nurseria">Nurseria</a> <button class="subpuppetcollapse" style="float:right"><b>+</b></div>
+        <div style="padding:0px;display:none">
+          <div style="padding-left:24px"><a href="https://aviangeneticist.github.io/hyacinthdirectory/ouroborae/nurseria/progenites">Progenites</a></div>
+        </div>
+        <div style="padding-left:16px;padding-top:6px;"><a href="https://aviangeneticist.github.io/hyacinthdirectory/ouroborae/regalids">Regalids</a></div>
+        <hr style="height:2px;border-width:0;color:rgba(214,145,210,0.6);background-color:rgba(214,145,210,0.6)">
+        <div style="padding-left:8px"><a href="https://aviangeneticist.github.io/hyacinthdirectory/stories">Stories</a></div>
+        <hr style="width:80%;height:1px;border-width:0;color:rgba(214,145,210,0.6);background-color:rgba(214,145,210,0.6)">
+        <div style="padding-left:16px"><a href="https://aviangeneticist.github.io/hyacinthdirectory/stories/hyacinth'sdiary">Hyacinth's Diary</a></div>
+        <div style="padding-left:16px;padding-top:6px;"><a href="https://aviangeneticist.github.io/hyacinthdirectory/stories/empresshyacinth">Empress Hyacinth</a></div>
+        <hr style="height:2px;border-width:0;color:rgba(214,145,210,0.6);background-color:rgba(214,145,210,0.6)">
+        <div style="padding-left:8px"><a href="https://aviangeneticist.github.io/hyacinthdirectory/games/">Games</a></div>
+        <hr style="width:80%;height:1px;border-width:0;color:rgba(214,145,210,0.6);background-color:rgba(214,145,210,0.6)">
+        <div style="padding-left:16px"><a href="https://aviangeneticist.github.io/hyacinthdirectory/games/idlecinth">Idlecinth</a></div>
+        <hr style="width:80%;height:1px;border-width:0;color:rgba(214,145,210,0.6);background-color:rgba(214,145,210,0.6)">
+        <div style="padding-left:16px"><a href="https://aviangeneticist.github.io/hyacinthdirectory/games/intothebreach">Into The Breach</a></div>
+        <hr style="width:80%;height:1px;border-width:0;color:rgba(214,145,210,0.6);background-color:rgba(214,145,210,0.6)">
+        <div style="padding-left:16px"><a href="https://aviangeneticist.github.io/hyacinthdirectory/games/dnd">Abomination (DnD)</a></div>
+      </div>
+      <script>
+        var coll = document.getElementsByClassName("subpuppetcollapse");
+        var i;
+
+        for (i = 0; i < coll.length; i++) {
+          coll[i].addEventListener("click", function() {
+            this.classList.toggle("active");
+            var content = this.parentElement.nextElementSibling;
+            if (content.style.display === "block") {
+              content.style.display = "none";
+              this.innerHTML = "<b><u>+</u></b>"
+            } else {
+              content.style.display = "block";
+              this.innerHTML = "<b><u>-</u></b>"
+            }
+          });
+          coll[i].addEventListener("mouseenter", function() {
+            this.classList.toggle("active");
+            if (this.innerHTML === "<b>+</b>") {
+              this.innerHTML = "<b><u>+</u></b>"
+            } else {
+              this.innerHTML = "<b><u>-</u></b>"
+            }
+          });
+          coll[i].addEventListener("mouseleave", function() {
+            this.classList.toggle("active");
+            if (this.innerHTML === "<b><u>+</u></b>") {
+              this.innerHTML = "<b>+</b>";
+            } else {
+              this.innerHTML = "<b>-</b>";
+            }
+          });
+        }
+      </script>
+      
+      <div class="spacer"></div>
+        <div class="column" style="background-image:linear-gradient(rgba(214,145,210,0.4),rgba(214,145,210,0.1));border: 3px solid rgba(214,145,210,0.6);border-radius:10px;">
+          <div class="page">
+            <p>Homesteader heaved the door open with a puff. "Hellooo?" She called. "Miss, you're three days over your stay!" She looked around at the home she had recently rented out to a large equine. The once clean and relatively empty home was now full of a large and suspiciously lumpy blanket, a large table covered in strange alchemical equipment, and a large, tall tub. The tub's walls were opaque, but light within came through, silhouetting a large figure within.</p>
+            <p>Homesteader grimaced, stepping forward and knocking tensely on the side of the tub. "Hello?" She called again.</p>
+            <br>
+            <p>Thera's eyes snapped open as the tank was disturbed. Instinctively, she opened her mouth to speak, only to blow bubbles in the solution she was currently suspended in. She shoved open the top hatch of the tank, climbing out to a now very distressed Homesteader staring up at her.</p>
+            <p>Perching atop a platform above the tank, Thera stared down at Homesteader and licked her lips, biofluid leaking from her mouth and fur. The source of the distress was apparent: Much of Thera's right side was covered in ill-looking green fur, and she had grown a leg made of bones just behind her front right leg. She was also wearing a strange-looking harness that clamped around the back of her neck.</p>
+            <br>
+            <p>Thera pounced down from her perch, and Homesteader screamed. Thera jumped over her, however, instead diving for a tool on the table. She took the tool, jamming it into a socket on her harness, and twisted it just enough to loosen it slightly. </p>
+            <p>"Phew... That's better. You looked a <i>lot</i> like a juicy steak for a minute there," Thera mumbled, coughing up some more fluid onto the floor.</p>
+            <p>"I-I- That's hardly appropriate, miss!" Homesteader scoffed.</p>
+            <p>"Yeah, that's on me. I wound this thing too tight before diving in," Thera remarked, setting the tool back on the desk and sitting with another heave.</p>
+            <br>
+            <p>"Which is...?" Homesteader questioned slowly, eyeing the harness with suspicion.</p>
+            <p>"Look, when you share a body with a hundred thousand other people and a continent it's rude to enact untested genetic changes on yourself without somekind of protection. Hence, the harness that keeps whatever spawn I make from spreading out everywhere in the gestalt," Thera expressed, gesturing emphatically with her hooves.</p>
+            <p>Homesteader stared. "And it's not rude to cough up... Whatever that is all over a rental home?" She asked.</p>
+            <p>Thera painfully cleared her throat. "I'm going to clean it up, why do you think I asked for a house with only hard floors?" She asked.</p>
+            <br>
+            <p>Homesteader buried her face in her hooves. "Give me a good reason I shouldn't throw you out right now," She grumbled. "I've already given you three days for free."</p>
+            <p>Thera blinked. "Shoot, I overslept, then, I'm sorry," She remarked. Her horn lit. "It was four bits a night, right?"</p>
+            <p>"Yes it was but that's not really what I'm worried about right no- You overslept by three <i>days</i>?" Homesteader asked, staring up at the equine.</p>
+            <p>"Well... It was more like a self-induced medical coma. Growing a new leg is kinda hard on the body and I didn't want to be awake for the growing pains," Thera excused, bringing her coinpurse over to offer Homesteader the outstanding twelve bits.</p>
+            <br>
+            <p>"Growing a new leg?" Homesteader asked incredulously.</p>
+            <p>"Well, I need something to balance on when I cut this one off," Thera replied, tapping her front right leg. "It's a process, y'know? Can't just hack off a limb with nothing to replace it."</p>
+            <p>"You're cutting your leg off!?" Homesteader exclaimed.</p>
+            <p>"Oh, yeah. Totem magic is great but hauling them around is a pain, so I'm just going to replace my leg with one," Thera explained bluntly.</p>
+            <p>Homesteader rubbed her face, looking somewhere between being ready to faint and kicking Thera out.</p>
+            <br>
+            <p>Thera, meanwhile, was unbothered. She removed the blanket from the corner of the room, revealing a pair of equines (one of which was much smaller and had a purple shell on its back, the other of which was a couple heads taller than Thera and had a slightly scraggly fruit tree adorning its back), and a somewhat simple-looking totem carved into what seemed to be the stump of a trees. "Morning, you two. I know, I know, we slept a little long," Thera remarked, grabbing the totem.</p>
+            <p>"There's more of you?" Homesteader questioned.</p>
+            <p>"I said 'us' last night, didn't I?" Thera asked, grabbing a piece of tailor's chalk from her work table as well as a measuring tape.</p>
+            <p>"I thought you were just some kind of eccentric royalty or something!" Homesteader puffed.</p>
+            <p>"Oh, no," Thera shook her head. "Mom's technically the ruler of a whole continent, but calling us 'royalty' is pushing it a bit," She expressed as she took the measuring tape and wound it around the stump, before removing it and wrapping it similarly around her leg. "...A little thin, but it should grow on okay," She murmured, starting to mark around her leg with a dotted line, tracing an appropriate path around its base.</p>
+            <br>
+            <p>"Your mother is..." Homesteader paused. "What are you doing?"</p>
+            <p>"Measuring," Thera replied nonchalantly. "Measure twice, cut once, you know? Especially important when you're amputating a leg," She expressed.</p>
+            <p>"You're doing it right now!?" Homesteader exclaimed.</p>
+            <p>"If I do it right, it should be relatively clean. Might get the bark a little red at first," Thera shrugged.</p>
+            <p>"You could at least wait until I've left!" Homesteader puffed.</p>
+            <p>"You seemed pretty upset not knowing what I was doing, so make up your mind," Thera remarked, looking at Homesteader and tilting her head.</p>
+            <p>Homesteader heaved. "Look, if you're going to stay more long-term, I need to know that. I would've gone about this very differently if you were interested in some kind of permanent lodging," She commented.</p>
+            <br>
+            <p>"I'll be honest, I don't know how long I'm planning to stay. I don't even really know what I'm going to do once I get this all set up," Thera expressed, resuming her marking out of her leg. She conjured up an extremely thin blade of light, lightly poking at her leg to ensure it was sharp enough. She winced the first time, but after the second, she seemed satisfied.</p>
+            <p>"Why did you even come all the way out here? Surely a city or your home would be a safer place to do... That," Homesteader expressed, now looking away.</p>
+            <p>Thera winced slightly. "Probably, but..." She trailed off. "I came here to get away from safety," She admitted. "Safety is boring." She probed the blade around her leg, carefully slitting the skin to prepare herself for the proper cut.</p>
+            <p>Homesteader grimaced. "Well, I don't know what your life was like back at home, but you can't just-" She looked back at Thera, just in time to see the equine halfway through slicing cleanly through her leg, cutting carefully around the joint. "Oh my god," Homesteader's gaze snapped away again.</p>
+            <br>
+            <p>"Sorry, should've warned you," Thera replied, holding her leg on firmly as she cut away at it. "Definitely do not look back now," She added, quickly pulling her leg away from the now open socket and shoving the stump in its place. She winced as some blood trickled down the stump and onto the floor. "...Okay, I might need a mop when this is done," She admitted.</p>
+            <p>Homesteader's imagination was not kind to her with that utterance, and she visibly heaved. "You're crazy," She murmured. "You're crazy!"</p>
+            <p>"I'm not really beating the allegations there, but I try to make sure I'm not hurting anyone," Thera replied, carefully poking a few holes in her chest and side to thread the stump's roots in. "I can't hurt anyone if I only ever experiment on myself.</p>
+            <p>"So... What, you're trying to say you have some sort of moral compass?" Homesteader scoffed. "You're destroying my home!"</p>
+            <p>"I'll mop the floors good and you won't know I was here," Thera dismissed. "I wouldn'tve done anything if I didn't have a plan," She insisted, horn lighting as she slowly trained the tree into growing in and around her torso. She winced a bit as it brushed in and around some more sensitive parts of her body, but relaxed as it began to settle around her ribs and against her shoulder. The tree now completely covered the shrinking wound, melded to the skin with fur covering any sort of seam. "There, all done. You can look now," Thera commented, tossing her dismembered leg into the vat of fluid she had awoken in.</p>
+            <br>
+            <p>Hesitantly, Homesteader turned to assess the damage. She blinked as she noticed only a few drops of blood on the floor, and Thera now testing her weight on the relatively intact leg.</p>
+            <p>"Well, what do you think?" Thera asked as she put some weight on the new limb, grimacing. "It's... A little stiff and tender, but it'll work."</p>
+            <p>Homesteader stared. "You... How does that even work?" She asked.</p>
+            <p>"My family has a history of verdantism," Thera replied plainly. "Did you think I'd just taken a random piece of lumber to shove into a leg hole?"</p>
+            <p>"A bit, yeah," Homesteader admitted, watching as Thera tested bending her new wooden leg.</p>
+            <p>Thera shook her head. "I'm not stupid," She commented. "I've been planning this since before I left home."</p>
+            <br>
+            <p>"Well..." Homesteader looked around at the amount of stuff in the house. She sighed deeply. "Fine. You can stay while you get your bearings. But you need to get out and get some kind of job, I'm not having you lurk in here and becoming a serial killer with no friends," She remarked.</p>
+            <p>Thera blinked once, then twice. "Where can I find one?" She asked.</p>
+            <p>"I don't know, anywhere. Find a hunting party or become a guard for all I care," Homesteader remarked, standing up. "I'm coming by later to make sure you've actually gotten out of the house."</p>
+            <p>Thera rubbed her chin, watching Homesteader leave. She looked down at her leg briefly. "...It would be good to test it anyways," She commented, standing up.</p>
+            <br>
+            <p>Thera walked over to her work table, pulling on a large cloak she'd brought from home. It wasn't much in the way of protection, but it hid the worst of her anatomy.</p>
+            <p>The two puppets in the corner looked towards her, with the smaller of the two approaching her. "Mmm... You two should stick together for now. I don't want either of you getting lonely," Thera expressed softly, leaning down to nuzzle the smaller puppet. "I need you both."</p>
+            <p>The larger puppet tilted its head slowly, questioning her.</p>
+            <p>Thera flinched. "I'm worried about losing you two. There aren't any Seraphs around to fix you if something happens," She expressed softly, now pulling the larger one into a gentle hug.</p>
+            <p>The larger puppet asked her why she hadn't brought more of her siblings along, returning the hug. The smaller puppet joined in, scrabbling up her back and hugging her neck.</p>
+            <p>"Because... I need to do this myself. It's not much of an adventure if I bring everyone with me," Thera puffed. "Stay here, where it's safe. At least for now," She insisted.</p>
+            <br>
+            <p>The two puppets relented, collecting in the corner of the room once more.</p>
+            <p>"I won't be gone too long. I'll try to bring home a friend or two, okay?" Thera promised with a little smile. She grabbed a large scythe from the wall, tucked her coinpurse in her cloak, and headed for the door.</p>
+            <p>The puppets both bade her good luck as she slipped outside, locking the door behind her so the two wouldn't be disturbed.</p>
+            <p>Thera looked around at the small town she found herself in. Located between plains, a forest, and the base of a mountain range, it seemed to have a bit of something for everyone. This did not make actually deciding on any one course of action easier.</p>
+            <br>
+            <p>Thera looked ahead of herself, eyes eventually settling on the large tavern that sat at the center of town. She figured, if nothing else, it would be a good place to meet people, so she headed in that direction.</p>
+            <p>Walking into the tavern, Thera looked around. It was the late afternoon, so the tavern wasn't particularly busy yet. Thera noticed a taller table towards the corner, so she headed that way, sitting down against the wall.</p>
+            <p>Thera took out her notebook and a quill, reviewing what progress she had made. She looked down at the bony leg poking out of her side and smiled a bit, before marking off a large checkmark next to a couple lines of her notes.</p>
+            <br>
+            <p>"Can I get you something, ma'am?" A voice jerked Thera out of her noting; one of the servers in the tavern.</p>
+            <p>"Oh, I was just getting out of the house mostly," Thera expressed. When she saw the server's face go a bit cockeyed, she backpedaled a bit. "Er... But I suppose I should eat something. What do you have for food?" She asked curiously.</p>
+            <p>"Oh, I'll get you a menu," The server replied. "Is it just yourself?" She asked.</p>
+            <p>"I think so," Thera nodded. "I'm not planning to raise any dead indoors or anything," She added with a small chuckle.</p>
+            <p>The cockeyed look returned for a moment, but the server nodded, turning to go fetch Thera a menu.</p>
+            <p>Thera rubbed her chin, looking back on her notes. "...Should probably practice with this sooner or later," She remarked, gaze tilting to the skeletal leg curled against her side. "Don't wanna wreck the floors though."</p>
+            <br>
+            <p>As the server returned with the menu, Thera smiled. "Thank you," She bade softly, taking the menu and opening it. She was impressed at the variety on display; while much of it was pony food, there were sections for other species as well. Thera's eyes were drawn to the limited (but present) selection of meat-inclusive options. "Have to figure out one way or another," She supposed, rubbing her chin again.</p>
+            <p>Thera looked at the server as they returned. "A hayburger and fries, please, and can I also get a steak as raw as you can make it?" She requested.</p>
+            <p>"Hayburger... Fries... And... Well, I can't serve you raw meat, ma'am. I can ask them to make it blue rare," The server replied.</p>
+            <p>"Is that raw?" Thera asked, tilting her head.</p>
+            <p>"It gets a sear on the outside, but that's it," The server answered, nodding.</p>
+            <p>"That should do, then," Thera smiled. "Thank you," She bowed her head politely.</p>
+            <p>The server gave her a bit of an odd look, but took her menu. "I'll get that in for you right away," They expressed.</p>
+            <br>
+            <p>Thera's attention turned back to her notes. She rubbed her chin. "...Probably good I'm testing it before I actually summon anything," She remarked under her breath, looking down at her side. "You doing okay down there li'l buddy?" She asked, lightly rubbing her lone side head, which had since been overtaken by her new magic. Not that she expected a reply of course, but she was relieved that she could still feel her hoof on the slightly greasy fur. "Seems stable enough..." She murmured, marking a few things down in her notebook.</p>
+            <br>
+            <p>Again, Thera was brought of her notebook, though this time it was by a different voice. "Excuse me, may we sit here?" Someone asked.</p>
+            <p>Thera looked up to see a pair of stallions; one was quite large and bulky, maybe only a head shorter than her, whereas the other was much closer to regular pony size. "Oh, you're welcome to. I'm not using the whole table," She replied with a small smile.</p>
+            <p>"Thank you," The larger stallion replied. "We usually sit here because it's large enough I don't have to hunch over," He commented, taking a seat.</p>
+            <p>The smaller stallion had to pull up a stool to properly reach the table, looking over Thera curiously. Hidden behind a cowl, only his snout was particularly visible.</p>
+            <p>"Wicker, at least introduce yourself before you start staring," The larger stallion puffed. "Sorry about him. He's not much of a talker," He remarked. "I'm Wrought Pommel, and you are...?"</p>
+            <p>"Thera," Thera replied with a small smile. "It's nice to meet both of you," She expressed, taking in the strangers a bit more thoughtfully.</p>
+            <br>
+            <p>Pommel was wearing a thick jacket of what seemed to be some kind of hide, and had a large saber hanging from a collar around his muzzle. His mane was a bit long for a stallion's, though his tail was cropped short.</p>
+            <p>Wicker, meanwhile, wore only a light cloak of what seemed to be plain cloth, obscuring a crossbow belted to his side. A loop of rope connected the crossbow to his back leg, which Thera presumed to be the cocking mechanism.</p>
+            <p>"Oh, are you hunters by any chance?" Thera asked curiously.</p>
+            <p>"Well... Not exactly. We explore around, sometimes folks ask us to clear a place out for them. Gossip's been kind of dry, lately, so we've spent a lot of time here," Pommel expressed.</p>
+            <p>"Oh," Thera blinked, rubbing her chin. "I... Could use someone to show me around. I'm still getting the lay of the land a bit," She expressed.</p>
+            <br>
+            <p>The two stallions shared a look. Pommel cleared his throat slightly. "It's... Not exactly light work a lot of the time," He expressed. "Lots of fighting here and there."</p>
+            <p>"Oh, that's fine," Thera replied. "I need to test out the magics I'm researching anyways."</p>
+            <p>"What type of magic?" Wicker asked, looking at her skeptically.</p>
+            <p>"Oh, well..." Thera rubbed her neck. "Amateur totem magic, amateur necromancy, amateur thaumaturgy, amateur conjuration... I can't say I have much experience outside of healing magic yet," She admitted.</p>
+            <p>"We could use a healer," Pommel admitted. "Wicker's good with a splint and wrappings, but anything more serious gets tricky."</p>
+            <p>"That I can help with, then," Thera beamed a big smile. "So long as you two are okay with me doing some research while we're out and about."</p>
+            <p>"I'm sure that'll be fine," Pommel managed. "It'd be nice to bring a third pony along."</p>
+            <br>
+            <p>Thera watched as her food was brought out. "Here you are, ma'am," The server greeted. "Oh, can I get you two anything?" They asked, looking toward the two stallions.</p>
+            <p>As the other three were distracted, Thera went about cutting her steak in half and removing as much of the cooked meat from one side as she could. Once her steak was sufficiently stripped, she took the piece of mostly raw meat off to the side and brought it down to the head on her side, allowing it to bite down. She held it there for a moment, before bringing the meat back up and setting it aside on the plate, beginning to eat the rest. The texture of the meat made Thera grimace, but she ate it regardless; she didn't want to waste it, hard to eat as it was. Each bite did get a bit easier as she went along, however.</p>
+            <br>
+            <p>Pommel and Wicker looked back over at Thera once they'd placed their orders. "That's not a lot of food for a mare like yourself," Pommel commented.</p>
+            <p>"Oh, eating's kind of a formality," Thera replied, taking a bite of her burger. "If I somehow starve that means I've somehow burned through an entire continent's worth of caloric energy by myself," She explained through a mouthful, "Which would basically be impossible, I'd have to be blowing up with volcanic force regularly," She added.</p>
+            <p>"You'd have to be..." Pommel blinked as he tried to process that comment.</p>
+            <p>"Oh, I should probably explain," Thera replied. "I belong to a big gestalt. Lives on another continent," She began, taking another bite of her burger as she did so. "The continent is also part of the gestalt, so in addition to everyone on top of it diluting the energy intake needs," She motioned with her hoof in a big circle around her third of the table. "The continent dilutes them too," She added, tapping the table. "And it's, y'know, a continent, so it has a lot of spare body mass to go around. Like... Billions of tons. A dinky li'l Archon like me couldn't hope to put a dint in it." She leaned back in her seat, now seemingly focused on eating (though her eyes occasionally did glance over to check on the raw meat).</p>
+            <br>
+            <p>"I'll... Take your word for it," Pommel rubbed his neck.</p>
+            <p>Wicker glanced away briefly, but said nothing.</p>
+            <p>"It shouldn't matter much here. Except that I can't stay up late. The whole gestalt'll drag me down at some point," Thera expressed.</p>
+            <p>"We'll... Try to plan accordingly," Pommel nodded, looking at Thera curiously. His eyes briefly flicked to the steak sitting on the plate. "Is... Something wrong with your food?" He asked.</p>
+            <p>"Oh, I'm just making sure I'm not contagious," Thera replied.</p>
+            <p>"Contagious?" Pommel asked, blinking.</p>
+            <p>"Well..." Thera smiled sheepishly. "My family is actually too good at healing magic. We can't make undead; just bring people back to life. So I had to get... Creative, when sourcing my necromantic abilities, and may have... Used a virulent necromantic plague from the 800s as a reference," She explained, tapping her hooves together awkwardly.</p>
+            <br>
+            <p>The two stallions briefly glanced at each other again. This time, Wicker actually spoke up: "Are you sure bringing her along is a good idea?" He asked.</p>
+            <p>Pommel took a moment to reply, his gaze flicking between Wicker and Thera. "I- Wh- uh- Yes," He replied, "Surely she has to know what she's doing if she's made it this far," He reasoned.</p>
+            <p>Thera simply managed a slightly wider, but still sheepish grin.</p>
+            <p>Wicker sighed. "Fine," He murmured.</p>
+            <p>"Oh, thank you thank you thank you!" Thera bounced a little in her seat. "I'll make it worth your while, promise. I... Don't know how yet. But I will."</p>
+            <p>"Keeping us alive's a good start," Pommel rubbed the back of his neck.</p>
+            <p>"Oh. Right," Thera giggled a little, rubbing her own neck. "That is a good start," She supposed.</p>
+            <br>
+            <p>Thera's gaze drifted back to the piece of meat she'd left on the plate. "...A good few minutes should be long enough to incubate," She murmured, picking it up in her magic to inspect it.</p>
+            <p>"Don't diseases take days to fester?" Wicker questioned.</p>
+            <p>"Some. Oh, gosh, I could go into a whole rant about how certain diseases work. Some diseases are so specialized they take <i>months</i> to even begin to develop, just circulating around the body in a harmless form before they metamorphose into their actual 'attack forms'," Thera began. "Rabies is the most famous example. It incubates so slowly, so subtly, that you can get infected with it, get a vaccine <i>after</i> being infected, and come out okay because your body had just as much prep time as the disease had. So basically-"</p>
+            <p>Pommel cleared his throat. "What about the one you're working with?" He asked.</p>
+            <p>Thera snapped out of her rambling, blinking. "Oh, it's like... Lightning fast. Symptomatic in a few seconds, full infection in a couple minutes. I needed something I could trust to bind quickly to stem cell slurry," She explained. "So, fighting off the lingering immune system of a dead piece of meat? This thing'd be trying to take a bite out of you by now," She giggled. "Well, not really. It doesn't have the jaws to. You know what I mean, though," Thera waved a hoof dismissively, popping the steak in her mouth. She grimaced once more at the texture. "...Horgh, I thought the cooked meat was bad," She mumbled.</p>
+            <br>
+            <p>Pommel rubbed his neck. "You, uh... Know a lot about diseases, huh?" He remarked, having only followed about half of Thera's ramblings.</p>
+            <p>"I get it from my grandad, who was..." Thera's ears pricked back a bit. "...Not a good stallion. I'm trying to apply what he knew a bit more ethically," She expressed, though her voice now lacked its usual confidence as she looked away.</p>
+            <p>"I'm sorry to hear that... I'm sure you'll do a good job," Pommel expressed with a small smile.</p>
+            <p>"Thanks," Thera replied with a soft sigh, slowly blinking.</p>
+            <p>Pommel rubbed his leg, trying to think of how to get Thera back in her good mood. "Well... If you're not contagious, that means whatever you did worked, right?" He offered.</p>
+            <p>Thera perked up a bit. "Oh, yeah... I guess it did," She managed a small smile. "That means I can test the actual summoning-spawning portion! Though, uh, not in here. I wouldn't want to make a mess," She expressed nervously.</p>
+            <br>
+            <p>"We can hang back here if you want to go give that a try," Pommel offered with a small smile.</p>
+            <p>"It may be a good idea to not go alone if you're testing creating undead," Wicker remarked.</p>
+            <p>"Oh..." Thera blinked. "They should be behaved. I don't wanna, like... Cause a panic, though."</p>
+            <p>"I can keep you company, then. We have a bit of a reputation around town," Pommel paused for a moment, "A good one, that is." He managed his own awkward smile.</p>
+            <p>Thera giggled. "Well, okay! Let's not waste any time, then," Thera commented, grabbing her scythe and standing up to head outside, already skipping her way out of the tavern.</p>
+            <p>Wicker watched her go. "I'm not sure who'll have trouble keeping up with who," He remarked.</p>
+            <p>Pommel just chuckled, standing up to follow Thera outside.</p>
+            <br>
+            <p>Thera was already, finding herself a patch of beaten grass to work in, rubbing her chin.</p>
+            <p>Pommel approached her. "Is something wrong?" He asked, looking up at the large equine.</p>
+            <p>"Not 'wrong', this just... Might be a trick. Spawning on command is kind of hard without pain, and it's hard to focus on a spell when I'm hurt," Thera commented.</p>
+            <p>"Without..." Pommel stared. "Just what exactly does this spawning entail?" He asked.</p>
+            <p>"Oh, it's pretty simple. I spit out a little pupa thingie that hatches into a new little gloob," Thera commented. She demonstrated by jabbing the haft of her scythe into her side and wincing, a pupa quickly ejecting from her side. The pupa then swelled up slightly before hatching into a smaller equine with a single arm sitting above one of its shoulders.</p>
+            <br>
+            <p>Pommel blinked. "You can just... Do that?" He stared.</p>
+            <p>"Pretty much all the time. I used to be able to spawn like six at once, too. Though I don't make quite as many now that the changes have settled in, it seems like," Thera rubbed her chin. "I wonder if I could just..." She sat in place, rubbing her chin. "Maybe... Oh, I have an idea," She perked up.</p>
+            <p>Thera's horn lit, and she squinted as she felt around inside herself. She allowed her magic to creep up into her orifice, eventually finding the source gland inside. After a bit of poking around, Thera shivered, a gush of slurry leaving the orifice and splattering against the ground.</p>
+            <p>Pommel's nose wrinkled in a grimace. "That's, err... Were you trying to do that?" He asked, looking away.</p>
+            <p>"Yup! Exactly what I was looking for," Thera said, finally relaxing now that she had her bounty. "A big pile of puppet glop for shaping."</p>
+            <br>
+            <p>Thera's horn lit, starting to work. She took a small sample of the virus from her own skin and inserted it into the pile of puppet slurry, using her magic to help it shape into the vague form of an equine. The disease took quickly, much of the puppet turning a sickly green as its body shaped. Its mane remained a light pastel blue, but only a few parts of its body remained pink. A small, bony limb and a number of bone spikes grew out of its back, eventually forming into a small creature not entirely unlike the handed puppet Thera had just spawned prior.</p>
+            <br>
+            <p>Thera's eyes opened as her horn quelled, and she squealed with excitement. "Oooeee!" She squealed, pulling the little zombie puppet into a hug. "Aren't you just the cutest little corpse?" She asked with a giggle.</p>
+            <p>Pommel blinked, trying to wrap his head around what he had just watched. "Is it... Alive?" He asked. "Or, safe?"</p>
+            <p>"Yeah, it'll be okay. I'm actually surprised at how un-melty it is," Thera admitted. "This is a big success! It turned out exactly how I... Well, exactly as planned. I don't entirely know how our body knows how to shape these little goobers," She conceded, nuzzling the zombie puppet, which nuzzled her back.</p>
+            <br>
+            <p>"Well... Now the only issue is sample size. Plus I have to figure out how to do that more cleanly," Thera remarked. "Kinda feels weird poking around in there... I didn't even realize we had nerve endings that deep to be honest," She admitted. "But, at least I know that works. I don't want to do any harm to actual puppets," She expressed, pulling the handed horse into the hug as well.</p>
+            <p>"Is... That all you came out here to test?" Pommel asked, tilting his head.</p>
+            <p>"Pretty much. Now it's just about reproducing the process and speeding it up a whole heckuva lot," Thera commented. "Like I said, I'm just a novice necromancer. This li'l guy came out pretty well though," She giggled, giving both puppets a squeeze before letting them go.</p>
+            <p>"Is it just a normal pony?" Pommel asked.</p>
+            <p>"Oh, no. Go on, show 'im," Thera encouraged, lightly nudging the zombie puppet forward with her hoof.</p>
+            <br>
+            <p>The zombie puppet took a moment to get its bearings, before turning to face one of the walls of the town. It lined up for a moment, before its nocked limb flipped back, pulling a spike free of its back before hurling it with great speed like a spear.</p>
+            <p>Pommel jumped at the loud <i>thack</i> of the bone spike embedding itself a short distance into the stone wall.</p>
+            <p>The zombie puppet seemed unbothered by its now missing quill, which was already growing back. It turned to face Pommel and gave a silly little smile.</p>
+            <p>Thera giggled. "You look surprised," She commented. "A little slow on the warmup, but once the muscle memory sets in it'll be much better."</p>
+            <br>
+            <p>Pommel rubbed his neck. "If the little guy can do something like that, remind me not to bother you when you're irate," He commented with a soft chuckle.</p>
+            <p>Thera giggled. "I'm not that strong. This little fella's whole purpose is throwing spikes," She commented. "Things aren't always... Linear in my family. We all focus on different things," She expressed, rubbing the zombie puppet's mane.</p>
+            <p>"I'll take your word for it," Pommel remarked. "Anything else you needed to try while we were out here?" He asked.</p>
+            <p>Thera rubbed her chin. "I could try making something bigger. I don't actually know what the limits are. I'm kind of learning as I go," She admitted. Her horn lit as she began to feel around inside herself again.</p>
+            <br>
+            <p>"Aren't you doing all of this yourself?" Pommel asked, tilting his head.</p>
+            <p>"A lot of this is, y'know. Instinctual. Muscle memory, autonomous patterns, that kind of thing. Actually actively focusing on it doesn't come as naturally," Thera replied. "Imagine thinking about digesting your food." She winced as another spat of puppet slurry leaked from her side, but she kept going, trying to accrue a decent amount before she got to work.</p>
+            <p>Pommel nodded, his eyes wandering away from Thera. He felt slightly dirty watching her spawn. "Right... I think some of this is going over my head," Pommel admitted. "Not all of us are doctors, or uh... Whatever you are."</p>
+            <br>
+            <p>"Oh, gosh, I'm nowhere near a doctor," Thera commented. "I'm way too reckless with the kind of things I experiment with. I could <i>probably</i> operate on someone if need be, but I'd get in oodles of trouble if I called myself an actual doctor," Thera waved a hoof, looking at the pile of puppet slurry that had pooled around her. "This is probably enough," She mumbled, rubbing her chin. She poked at the slurry a bit with the haft of her scythe, trying to collect it a bit as she slowly waded out into the open grass.</p>
+            <p>"What... Are you planning for, exactly?" Pommel asked, staring.</p>
+            <p>"I dunno! I'm gonna pump all of this full of magic and we're gonna see what comes out," Thera giggled, tapping her chin and closing her eyes. She paced around the pile of slurry as she lit her horn, starting to lift it into some sort of semi-appropriate shape. It was hard to hold all together, however, and as she split her magical attention, the cluster began to break apart into smaller pieces.</p>
+            <br>
+            <p>"Err... Thera? You're working in pieces here," Pommel attempted, though the Archon's focus was proving more stubborn than not.</p>
+            <p>Thera continued to work on the spell, lumps of the slurry beginning to congeal into pony shapes. They were decidedly multiple, though not all of them were of the same size or exact configuration; a few seemed to be missing eyes and ears.</p>
+            <p>"Thera," Pommel tried again slightly louder, watching as the equine shapes continued to refine.</p>
+            <p>"Thera!" Pommel shouted.</p>
+            <p>Thera's eyes snapped open. "O-oh, shoot!" She yipped. A bright flash of light erupted as the bodies, all at once, slammed into one another, fusing into one giant heap. At the same time, the bony leg Thera had been using to ground her magic lit up like the sun, and when the light cleared she was flat on her side, clutching said leg in pain as a long black mark running its length wafted smoke into the air.</p>
+            <br>
+            <p>Pommel rushed over. "Thera!" He chirped. "Are you okay?" He asked, trying to offer her a hoof to help her up.</p>
+            <p>"Oooof... Ow ow ow," Thera groaned, blinking away the tears in her eyes. "Phew... That was intense," She murmured, shaking the bony leg off and wincing.</p>
+            <p>"That's... Quite a mark," Pommel expressed with a soft frown, helping Thera into a sitting position.</p>
+            <p>"It'll heal out. It's not regular bone," Thera managed with a grunt as she sat up. "Our bodies are natural circuits for magic. Turns out, if you don't ground abnormal magic properly, well..." She looked at the long black stripe down the otherwise white surface. "We're both lucky this leg didn't explode and aerate the tavern. Or us," Thera rubbed her neck.</p>
+            <p>Pommel blinked. "You... Didn't consider that ahead of time?" He asked.</p>
+            <p>"It's normally not an issue. Our family takes on weird magic all the time," Thera expressed. "Maybe I'm just not built for it..."</p>
+            <p>"Hey, now... You did good with the smaller one," Pommel tried to reassure her.</p>
+            <br>
+            <p>Thera blinked. "Oh. I don't mean that self-deprecatively, I mean... Literally, like," She poked the bone leg, wincing slightly. "Actually, physically built. I need more of these legs I'm pretty sure," She expressed. "At least two, to make a circuit. Maybe a third for grounding," Thera mused.</p>
+            <p>She blinked as a muzzle bumped into the side of her own, looking over at the creature.</p>
+            <p>The result of her last minute snap of magic had, somehow, survived. A towering pile of undead bodies, shambling along on a few well-placed individuals, loomed over her. The beast's expression ranged from irate to blissful, and despite its bizarre stature, it seemed more healthy and intact than the smaller undead.</p>
+            <br>
+            <p>Pommel sidled away slightly, almost hiding behind Thera. "Er..." He managed nervously.</p>
+            <p>"I... Huh. I didn't think it'd make it through that," Thera conceded. She shifted a bit, turning towards the corpse pile. "You okay, big guy?" She asked, reaching up to rub the front head's muzzle a bit.</p>
+            <p>The response she got was a strange mix, as if the corpse pile was, itself, a smaller gestalt. More than a dozen voices conveyed a chorus of mixed emotions, but somehow seemed to have settled on "fine, but confused".</p>
+            <p>"Me too," Thera puffed softly. "I'm glad you're... <i>All</i> okay, though," She expressed. "...That's a little weird to think about," She murmured.</p>
+            <p>"Is something wrong?" Pommel asked, relaxing a bit.</p>
+            <br>
+            <p>"This... Whole creature," Thera widely motioned a hoof around the living corpse pile, "Is <i>also</i> a gestalt. Like, its own gestalt, inside of ours. Normally puppets are pretty singular," She expressed, scratching her head. "Ester's swarmlings can kind of do something similar but it's not really permanent like these guys seem to be. So I'm breaking new ground," Thera expressed.</p>
+            <p>Pommel gave her a bit of a look.</p>
+            <p>"...<i>More</i> new ground. On top of what I was already doing," Thera excused. "You know what I meant," She puffed softly, batting a hoof.</p>
+            <p>"Right," Pommel said, looking back up at the corpse pile. "So what do we do about your uh... Friends, here?"</p>
+            <p>"They're family," Thera corrected, standing up. "But, you're right. We should probably get these guys inside somewhere before someone freaks out about-" She was cut off by someone screaming about a 'giant zombie'. "Yeah okay let's get these guys home," She said a bit quicker, starting to lead the way back to the house she had come to occupy.</p>
+            <br>
+            <p>"It'll probably be fine if we're visibly leading it somewhere, let's just uh..." Pommel quickly trotted around the other side of the large creature, trying to ensure that it visibly had an escort from any angle.</p>
+            <p>Thera rubbed her chin. "Shoot, I've gotta think of names for you," She commented. "Oh, gosh, I'm horrible with names. Mom is usually the one I go to... Guess I've gotta do this myself," She commented. She closed her eyes, pondering as she walked. She ruminated on a few different names; class names, heralding from sciences she had learned. Polysaccharides, lipids, emulsions. None of them sounded 'namely' to her. Clearly something representing the group as a whole would be a good fit, but nothing quite sounded right.</p>
+            <p>"What about a 'Heap'? It's a big pile," Pommel suggested lowering his head to speak under the wall of equids.</p>
+            <p>"Mmmno, Solace's already taken that one," Thera commented. "Something plural... Colloid might be onto something, though they're kinda all the same thing. Maybe like a... Oh! Adipoceran, that has a nice ring to it," Thera decided, patting the big creature's side.</p>
+            <p>"Uh... What?" Pommel asked.</p>
+            <p>"Adipocere is a type of grease made by decomposing corpses," Thera explained. "So, y'know. These guys are a big congealed mass. A big hunk of adipocere. Adipoceran, if you will."</p>
+            <p>Pommel's nose wrinkled. He very much did <i>not</i> want to. "Right..." He replied.</p>
+            <br>
+            <p>"As for the little guy... The bones are kind of the defining trait. They're just sharp styloids, really," Thera commented. "Stylid works, I think."</p>
+            <p>"Why not just name them after styloids directly?" Pommel asked.</p>
+            <p>"Sounded nicer in my head," Thera replied. "Usually mom's a bit more direct with names. I'd like to... Stylize mine a bit more," She expressed, before cracking a smile. "...Pun not intended."</p>
+            <p>Pommel snorted. "Well... These sorts need all the style they can get, I suppose," He remarked.</p>
+            <p>"I might bring the Stylid along for now. The Adipoceran's a bit more... Conspicuous," Thera supposed as she reached the house, surprised that they made it without issue. She opened the door to the front room, helping squeeze the Adipoceran inside. "Careful, lots of fragile bits..." She murmured.</p>
+            <p>"I'm kind of amazed the door's big enough for it to fit," Pommel murmured.</p>
+            <p>"That's part of why I scoped the place out," Thera commented, stumbling a bit as the Adipoceran finally fiddled its way inside.</p>
+            <br>
+            <p>The two puppets already inside the house perked up at Thera's return, and the armed horse excitedly trotted over to greet them. The smaller of the two homebound puppets got up to greet it with a hug, eyeing the new undead joining them in the home.</p>
+            <p>"Might get a bit crowded in here kind of quickly," Thera admitted. "I'd better stick to smaller experiments for now..." She murmured, rubbing her chin.</p>
+            <p>Pommel looked around, more interested in the decidedly more regular looking equines. "What are they?" He asked, pointing at the 'healthy' puppets.</p>
+            <p>"Oh, right, my original siblings," Thera commented, before pointing at the shelled equine, the handed equine, and then the tree-carrying equine, "Smallest to largest, Myrmecoph, Manipulator, and Scion, respectively. They're part of my 'natural' biology. I didn't want to bring the whole clan with me," She expressed. "So, I brought two important ones to get started and go from there."</p>
+            <br>
+            <p>"What's the significance?" Pommel asked curiously, watching as Thera sat amidst all the others.</p>
+            <p>"The Myrmecoph is handy for wrestling things under psionic control. Good for keeping creatures captive," Thera explained, rubbing said Myrmecoph's head. "The Scion's a little more... Specialized. Lots of healing magic in case things go wrong, and good for bringing food along. Though the fruit and nuts are kinda... Toxic to individual ponies unless prepared very carefully." She rubbed her neck.</p>
+            <p>"Toxic?" Pommel's eyes widened.</p>
+            <p>"Not through any malintent! Just, uh... Most bodies don't take '50 pounds of beef's worth of protein in a 10 gram nut' very well."</p>
+            <p>"Oh. Guess that makes some sense if you're expecting a lot of mouths to feed," Pommel mused.</p>
+            <p>Thera nodded. "It should be okay so long as no one breaks in," She commented. "I know these guys can take care of themselves if need be. Though, now that we have more company, I'm going to take the Myrmecoph with us. If we find new creatures in the field that interest me, it'll be handy to bring them in for study," She mused.</p>
+            <br>
+            <p>Pommel nodded a bit. "Well... If you're settled, we should probably get back before the tavern thinks you dined and dashed on them," He reasoned.</p>
+            <p>Thera's eyes widened. "Oh, shoot, right!" She stood up. "I'll be back soon, guys, love you!" She said, racing out the door with the Myrmecoph in tow.</p>
+            <p>Pommel chuckled. "How someone that big moves so fast, I'll never understand," He murmured, following Thera out the door and pulling it shut behind him.</p>
+          </div>
+        </div>
+    </div>
+    </body>
+</html>
